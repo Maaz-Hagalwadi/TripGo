@@ -17,23 +17,20 @@ public interface RouteRepository extends JpaRepository<Route, UUID> {
     @Query(value = """
         SELECT city
         FROM (
-            SELECT DISTINCT TRIM(r.origin) AS city
-            FROM routes r
-            WHERE r.origin IS NOT NULL AND TRIM(r.origin) <> ''
-            UNION
-            SELECT DISTINCT TRIM(r.destination) AS city
-            FROM routes r
-            WHERE r.destination IS NOT NULL AND TRIM(r.destination) <> ''
-            UNION
-            SELECT DISTINCT TRIM(rs.from_stop) AS city
-            FROM route_segments rs
-            WHERE rs.from_stop IS NOT NULL AND TRIM(rs.from_stop) <> ''
-            UNION
-            SELECT DISTINCT TRIM(rs.to_stop) AS city
-            FROM route_segments rs
-            WHERE rs.to_stop IS NOT NULL AND TRIM(rs.to_stop) <> ''
+            SELECT TRIM(r.origin)      AS city, COUNT(*) AS w FROM routes r
+              WHERE r.origin      IS NOT NULL AND TRIM(r.origin)      <> '' GROUP BY TRIM(r.origin)
+            UNION ALL
+            SELECT TRIM(r.destination) AS city, COUNT(*) AS w FROM routes r
+              WHERE r.destination IS NOT NULL AND TRIM(r.destination) <> '' GROUP BY TRIM(r.destination)
+            UNION ALL
+            SELECT TRIM(rs.from_stop)  AS city, 0        AS w FROM route_segments rs
+              WHERE rs.from_stop  IS NOT NULL AND TRIM(rs.from_stop)  <> ''
+            UNION ALL
+            SELECT TRIM(rs.to_stop)    AS city, 0        AS w FROM route_segments rs
+              WHERE rs.to_stop    IS NOT NULL AND TRIM(rs.to_stop)    <> ''
         ) all_cities
-        ORDER BY city
+        GROUP BY city
+        ORDER BY SUM(w) DESC, city
         """, nativeQuery = true)
     List<String> findAllDistinctCities();
 
