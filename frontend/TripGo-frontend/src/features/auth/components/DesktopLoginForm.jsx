@@ -176,7 +176,7 @@ const DesktopLoginForm = () => {
           name="username"
           autoComplete="username"
           className={inputCls(errors.emailOrPhone)}
-          placeholder="you@example.com or mobile number"
+          placeholder="Enter your email or mobile number"
           type="text"
           value={formData.emailOrPhone}
           onChange={(e) => updateField('emailOrPhone', e.target.value)}
