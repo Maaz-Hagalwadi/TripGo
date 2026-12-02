@@ -13,8 +13,7 @@ const HeroSection = () => (
     <div className="max-w-screen-xl mx-auto px-4 sm:px-6 pt-12 pb-10">
 
       <h1 className="fade-up text-5xl md:text-6xl font-black text-white leading-[1.08] tracking-tight mb-4">
-        Book any bus.<br />
-        <span className="gradient-shift bg-gradient-to-r from-[#FDBA74] via-[#FF8A65] to-[#FDBA74] bg-clip-text text-transparent">Go anywhere.</span>
+        Book any bus. <span className="gradient-shift bg-gradient-to-r from-[#FDBA74] via-[#FF8A65] to-[#FDBA74] bg-clip-text text-transparent">Go anywhere.</span>
       </h1>
       <p className="fade-up text-slate-400 text-base md:text-lg mb-10 max-w-md leading-relaxed" style={{ animationDelay: '120ms' }}>
         Confirmed seats and instant e-tickets — booked in under a minute.

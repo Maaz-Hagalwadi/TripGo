@@ -106,19 +106,19 @@ const DesktopForm = () => {
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <TextField id="reg-first" label="First name" icon="person" error={errors.firstName}
-                name="given-name" autoComplete="given-name" placeholder="First name" type="text"
+                name="given-name" autoComplete="given-name" placeholder="Enter your first name" type="text"
                 value={formData.firstName} onChange={set('firstName')} />
               <TextField id="reg-last" label="Last name" icon="person" error={errors.lastName}
-                name="family-name" autoComplete="family-name" placeholder="Last name" type="text"
+                name="family-name" autoComplete="family-name" placeholder="Enter your last name" type="text"
                 value={formData.lastName} onChange={set('lastName')} />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <TextField id="reg-email" label="Email" icon="mail" error={errors.email}
-                name="email" autoComplete="email" placeholder="you@example.com" type="email"
+                name="email" autoComplete="email" placeholder="Enter your email" type="email"
                 value={formData.email} onChange={set('email')} />
               <TextField id="reg-phone" label="Mobile number" icon="call" error={errors.phone}
-                name="tel" autoComplete="tel-national" inputMode="numeric" placeholder="10-digit mobile" type="tel"
+                name="tel" autoComplete="tel-national" inputMode="numeric" placeholder="Enter your mobile number" type="tel"
                 value={formData.phone} onChange={set('phone')} />
             </div>
 

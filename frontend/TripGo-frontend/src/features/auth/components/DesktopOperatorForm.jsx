@@ -119,19 +119,19 @@ const DesktopOperatorForm = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <TextField id="op-first" label="First name" icon="person" error={errors.firstName}
-                name="given-name" autoComplete="given-name" placeholder="First name" type="text"
+                name="given-name" autoComplete="given-name" placeholder="Enter your first name" type="text"
                 value={formData.firstName} onChange={set('firstName')} />
               <TextField id="op-last" label="Last name" icon="person" error={errors.lastName}
-                name="family-name" autoComplete="family-name" placeholder="Last name" type="text"
+                name="family-name" autoComplete="family-name" placeholder="Enter your last name" type="text"
                 value={formData.lastName} onChange={set('lastName')} />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <TextField id="op-email" label="Email" icon="mail" error={errors.email}
-                name="email" autoComplete="email" placeholder="you@company.com" type="email"
+                name="email" autoComplete="email" placeholder="Enter your email" type="email"
                 value={formData.email} onChange={set('email')} />
               <TextField id="op-phone" label="Mobile number" icon="call" error={errors.phone}
-                name="tel" autoComplete="tel-national" inputMode="numeric" placeholder="10-digit mobile" type="tel"
+                name="tel" autoComplete="tel-national" inputMode="numeric" placeholder="Enter your mobile number" type="tel"
                 value={formData.phone} onChange={set('phone')} />
             </div>
 
@@ -149,19 +149,19 @@ const DesktopOperatorForm = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <TextField id="op-company" label="Company name" icon="business" error={errors.operatorName}
-                name="organization" autoComplete="organization" placeholder="e.g. Sharma Travels Pvt Ltd" type="text"
+                name="organization" autoComplete="organization" placeholder="Enter your company name" type="text"
                 value={formData.operatorName} onChange={set('operatorName')} />
               <TextField id="op-short" label="Short name" icon="badge" error={errors.shortName}
-                placeholder="Shown to travellers, e.g. Sharma" type="text"
+                placeholder="Enter short display name" type="text"
                 value={formData.shortName} onChange={set('shortName')} />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <TextField id="op-contact-phone" label="Business phone" icon="support_agent" error={errors.contactPhone}
-                inputMode="numeric" placeholder="10-digit number" type="tel"
+                inputMode="numeric" placeholder="Enter business phone" type="tel"
                 value={formData.contactPhone} onChange={set('contactPhone')} />
               <TextField id="op-contact-email" label="Business email" icon="alternate_email" error={errors.contactEmail}
-                placeholder="bookings@company.com" type="email"
+                placeholder="Enter business email" type="email"
                 value={formData.contactEmail} onChange={set('contactEmail')} />
             </div>
 
@@ -172,7 +172,7 @@ const DesktopOperatorForm = () => {
                 autoComplete="street-address"
                 rows={2}
                 className={`${inputCls(errors.address)} resize-none`}
-                placeholder="Office address, city, state, PIN"
+                placeholder="Enter your company address"
                 value={formData.address}
                 onChange={set('address')}
               />
